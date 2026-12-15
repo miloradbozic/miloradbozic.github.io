@@ -13,8 +13,8 @@
       <pubDate>Sun, 14 Jul 2019 19:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/rabbitmq-retries-dead-letters/</guid>
-      <description>When a seafarer finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
-So &amp;ldquo;attempt finished&amp;rdquo; is an event on RabbitMQ, and each of those things is a consumer.</description>
+      <description>Take an assessment platform as an example. When someone finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
+A natural design is to make &amp;ldquo;attempt finished&amp;rdquo; an event on RabbitMQ, with each of those things as a consumer.</description>
     </item>
     
   </channel>

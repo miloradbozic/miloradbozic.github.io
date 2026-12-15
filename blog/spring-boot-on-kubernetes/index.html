@@ -74,11 +74,14 @@
           <span class="badge bg-success">distributed-systems</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Technique overview written in 2026, not a production story.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
         <div class="blogpost">
-          <p>Our Spring Boot services run on Kubernetes now. Getting a jar into a container and a container into
+          <p>Getting a Spring Boot jar into a container and a container into
 a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are
 easy to get wrong after that, and that every Java service on Kubernetes needs to get right.</p>
 <h2 id="1-the-jvm-and-the-container-memory-limit">1. The JVM and the container memory limit</h2>
@@ -110,7 +113,7 @@ Service, but leaves it running.</li>
 <p>The mistake is using the same check for both, especially a check that includes dependencies. If
 liveness checks the database and the database is slow for a minute, Kubernetes restarts <em>every</em> pod of
 the service at once. Now you have a database problem and an outage.</p>
-<p>Our rule:</p>
+<p>A rule that works:</p>
 <ul>
 <li>Liveness: the process is up and can answer an HTTP request. Nothing else.</li>
 <li>Readiness: the app has finished starting and can do its job, which may include its critical
@@ -144,9 +147,7 @@ looks random.</p>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">exec</span>:
 </span></span><span style="display:flex;"><span>      <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;sh&#34;</span>, <span style="color:#e6db74">&#34;-c&#34;</span>, <span style="color:#e6db74">&#34;sleep 10&#34;</span>]
 </span></span><span style="display:flex;"><span><span style="color:#f92672">terminationGracePeriodSeconds</span>: <span style="color:#ae81ff">40</span>
-</span></span></code></pre></div><p><strong>Finish in-flight requests</strong> instead of dropping them when the JVM shuts down. Spring Boot doesn&rsquo;t do
-this out of the box with embedded Tomcat at the moment, so we have a small shutdown hook that stops
-accepting new connections and waits for running requests to finish, up to a timeout.</p>
+</span></span></code></pre></div><p><strong>Finish in-flight requests</strong> instead of dropping them when the JVM shuts down. Before Spring Boot 2.3 this needed a small shutdown hook that stops accepting new connections and waits for running requests to finish, up to a timeout. From 2.3 on, <code>server.shutdown=graceful</code> does it.</p>
 <p>For queue consumers, &ldquo;politely&rdquo; means stop taking new messages, finish (and ack) the current one, then
 exit. Anything not acked goes back to the queue, which is fine as long as <a href="/blog/rabbitmq-retries-dead-letters/">consumers are
 idempotent</a>.</p>
@@ -154,7 +155,7 @@ idempotent</a>.</p>
 <p>The same image goes to every environment. Configuration comes from ConfigMaps and Secrets as
 environment variables, which Spring Boot picks up without any extra code
 (<code>SPRING_DATASOURCE_URL</code> becomes <code>spring.datasource.url</code>). It&rsquo;s the <a href="/blog/immutable-servers-packer-ansible-terraform/">immutable image
-idea</a> from two years ago, just with containers
+idea</a>, just with containers
 instead of AMIs.</p>
 <h2 id="5-logs-to-stdout-with-a-request-id">5. Logs to stdout, with a request id</h2>
 <p>Pods come and go, and their files go with them. Logs go to stdout as JSON, and the cluster ships them.

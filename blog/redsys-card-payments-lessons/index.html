@@ -72,17 +72,19 @@
           <span class="badge bg-success">redsys</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about work I did in 2017.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
         <div class="blogpost">
-          <p>Over the last couple of months at <a href="https://www.holaluz.com">HolaLuz</a> I worked on letting
+          <p>In late 2016 at <a href="https://www.holaluz.com">HolaLuz</a> I worked on letting
 customers pay overdue electricity invoices by card, directly from the customer area and from
 our internal back-office tool. In Spain this almost always means <strong>Redsys</strong>, the payment gateway
 behind most bank &ldquo;TPV virtual&rdquo; contracts.</p>
 <p>The integration itself is not complicated, and there are decent PHP libraries for it. But a few
-things only became clear once real money started moving, so I&rsquo;m writing them down while I
-still remember.</p>
+things only became clear once real money started moving.</p>
 <h2 id="how-the-flow-works">How the flow works</h2>
 <p>Very short version:</p>
 <ol>
@@ -186,8 +188,6 @@ own class, bound only where we want it:</p>
 <li>New order number per attempt, same invoice reference.</li>
 <li>Fakes go behind interfaces, not above the real code.</li>
 </ul>
-<p>Next time I&rsquo;ll probably write about the Laravel 5.3 upgrade we are planning, which I&rsquo;m sure will
-give me something to complain about.</p>
 
           
           

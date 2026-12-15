@@ -34,8 +34,8 @@ Unit tests with mocks test your service against your idea of the other service. 
       <pubDate>Sun, 20 Oct 2019 18:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/spring-boot-on-kubernetes/</guid>
-      <description>Our Spring Boot services run on Kubernetes now. Getting a jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
-1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB.</description>
+      <description>Getting a Spring Boot jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
+1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB. If the process goes over it, the kernel kills it (OOMKilled), no exception, no stack trace, just a restart.</description>
     </item>
     
     <item>
@@ -44,8 +44,8 @@ Unit tests with mocks test your service against your idea of the other service. 
       <pubDate>Sun, 14 Jul 2019 19:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/rabbitmq-retries-dead-letters/</guid>
-      <description>When a seafarer finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
-So &amp;ldquo;attempt finished&amp;rdquo; is an event on RabbitMQ, and each of those things is a consumer.</description>
+      <description>Take an assessment platform as an example. When someone finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
+A natural design is to make &amp;ldquo;attempt finished&amp;rdquo; an event on RabbitMQ, with each of those things as a consumer.</description>
     </item>
     
     <item>
@@ -54,7 +54,7 @@ So &amp;ldquo;attempt finished&amp;rdquo; is an event on RabbitMQ, and each of t
       <pubDate>Sun, 04 Nov 2018 18:30:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/exam-state-singleton-stateless-services/</guid>
-      <description>In the last post I described a proof of concept that runs QTI tests with JQTI+ behind a Spring Boot REST API. It worked great in the demo. Then two of us opened it in two browsers at the same time, and we were both answering the same test. When I clicked &amp;ldquo;next&amp;rdquo;, my colleague&amp;rsquo;s question changed.
+      <description>The previous post describes a proof of concept that runs QTI tests with JQTI+ behind a Spring Boot REST API. It worked great in the demo. Then two of us opened it in two browsers at the same time, and we were both answering the same test. When I clicked &amp;ldquo;next&amp;rdquo;, my colleague&amp;rsquo;s question changed.
 The bug The controller looked roughly like this:
 @RestController @RequestMapping(&amp;#34;/api/runner&amp;#34;) public class RunnerController { private AssessmentTestWrapper test; // &amp;lt;- here private int currentQuestion = 1; // &amp;lt;- and here @GetMapping(&amp;#34;/start&amp;#34;) public ChoiceResponse start() { test = new AssessmentTestWrapper(&amp;#34;assessment.</description>
     </item>

@@ -33,8 +33,8 @@ So all clients go through one entry point: an API gateway that acts as a facade 
       <pubDate>Sun, 20 May 2018 20:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/exams-over-satellite-internet/</guid>
-      <description>New year, new job. I&amp;rsquo;m now at Videotel, working on the platform that the maritime industry uses for training and assessment of seafarers. Crew members take tests when they apply for a job, and they take training and assessments on board, while the ship is at sea.
-The second part is what makes this interesting. Most of what I knew about web apps assumes the network is fast and basically always there.</description>
+      <description>In 2018 I joined Videotel to work on the platform that the maritime industry uses for training and assessment of seafarers. Crew members take tests when they apply for a job, and they take training and assessments on board, while the ship is at sea.
+The second part is what makes this interesting. Most of what I knew about web apps assumes the network is fast and basically always there. On a ship it&amp;rsquo;s neither.</description>
     </item>
     
     <item>
@@ -43,8 +43,8 @@ The second part is what makes this interesting. Most of what I knew about web ap
       <pubDate>Sun, 17 Dec 2017 17:00:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/lessons-first-in-house-engineer/</guid>
-      <description>At the end of this month I&amp;rsquo;m leaving HolaLuz. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I leave, there&amp;rsquo;s a team of developers, a CI pipeline, infrastructure as code, and a system that fails in smaller and more boring ways than it used to.
-This is not a goodbye post, it&amp;rsquo;s notes for myself on what I would tell someone starting in the same position.</description>
+      <description>I left HolaLuz at the end of 2017. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I left, there was a team of developers, a CI pipeline, infrastructure as code, and a system that failed in smaller and more boring ways than it used to.
+These are notes on what I would tell someone starting in the same position.</description>
     </item>
     
     <item>

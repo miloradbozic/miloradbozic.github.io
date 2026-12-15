@@ -13,7 +13,7 @@
       <pubDate>Sun, 19 Sep 2021 18:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/mentoring-junior-developers/</guid>
-      <description>For most of this year I&amp;rsquo;ve been mentoring two junior developers on our team. I had done bits of this before, a code review here, an explanation there, but never as an actual responsibility for someone&amp;rsquo;s growth. Here&amp;rsquo;s what I think worked, and what I&amp;rsquo;d do differently.
+      <description>For most of 2021 I mentored two junior developers on our team at Brightmarbles. I had done bits of this before, a code review here, an explanation there, but never as an actual responsibility for someone&amp;rsquo;s growth. Here&amp;rsquo;s what I think worked, and what I&amp;rsquo;d do differently.
 Real work, sized right The temptation is to give juniors &amp;ldquo;safe&amp;rdquo; work: small bugs, copy changes, tests nobody needs. It&amp;rsquo;s safe, and it teaches almost nothing, because there&amp;rsquo;s no real decision in it.</description>
     </item>
     
@@ -23,8 +23,8 @@ Real work, sized right The temptation is to give juniors &amp;ldquo;safe&amp;rdq
       <pubDate>Sun, 17 Dec 2017 17:00:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/lessons-first-in-house-engineer/</guid>
-      <description>At the end of this month I&amp;rsquo;m leaving HolaLuz. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I leave, there&amp;rsquo;s a team of developers, a CI pipeline, infrastructure as code, and a system that fails in smaller and more boring ways than it used to.
-This is not a goodbye post, it&amp;rsquo;s notes for myself on what I would tell someone starting in the same position.</description>
+      <description>I left HolaLuz at the end of 2017. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I left, there was a team of developers, a CI pipeline, infrastructure as code, and a system that failed in smaller and more boring ways than it used to.
+These are notes on what I would tell someone starting in the same position.</description>
     </item>
     
   </channel>

@@ -72,6 +72,9 @@
           <span class="badge bg-success">standards</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about work I did in 2018.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
@@ -80,7 +83,7 @@
 There is a standard for this, <strong>IMS QTI</strong> (Question and Test Interoperability), and version 2.1 is
 what most tools speak. Using it means authors can bring content from other tools, and our tests
 are not locked into our own database schema.</p>
-<p>The last few weeks I built a proof of concept: load a QTI test, step through it, submit answers,
+<p>In autumn 2018 I built a proof of concept: load a QTI test, step through it, submit answers,
 get a score. Here&rsquo;s what I learned.</p>
 <h2 id="what-qti-looks-like">What QTI looks like</h2>
 <p>A QTI <strong>item</strong> is one question, as XML. It says what the question is, what the correct response
@@ -158,8 +161,7 @@ scores. Swagger on top so the frontend people can play with it.</p>
 <p>It&rsquo;s deliberately ugly inside, and only supports single-choice interactions for now. The goal was to
 answer one question: can we build our delivery engine on JQTI+ instead of writing our own? The
 answer is yes.</p>
-<p>Next step is making it something you could actually run for more than one user at a time, which, as
-I&rsquo;ll write about soon, the first version very much wasn&rsquo;t.</p>
+<p>Next step is making it something you could actually run for more than one user at a time, which, as the next post describes, the first version very much wasn&rsquo;t.</p>
 
           
           

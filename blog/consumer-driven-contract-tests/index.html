@@ -74,6 +74,9 @@
           <span class="badge bg-success">distributed-systems</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about work I did in 2020.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
@@ -164,7 +167,7 @@ pass. Some semantic examples in contracts help, but not completely.</li>
 <li>It&rsquo;s not free: someone has to own the contracts, and the stubs have to be published and versioned.</li>
 </ul>
 <p>It also works for messaging, by the way: a contract can say &ldquo;when this happens, this message is
-published to that exchange with these fields&rdquo;, which for <a href="/blog/rabbitmq-retries-dead-letters/">our RabbitMQ events</a>
+published to that exchange with these fields&rdquo;, which for <a href="/blog/rabbitmq-retries-dead-letters/">RabbitMQ events</a>
 is exactly the kind of interface nobody writes down otherwise.</p>
 <h2 id="why-its-a-distributed-systems-topic">Why it&rsquo;s a distributed systems topic</h2>
 <p>Splitting a monolith into services doesn&rsquo;t remove the coupling between modules. It moves it from the

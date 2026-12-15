@@ -13,8 +13,8 @@
       <pubDate>Sun, 17 Feb 2019 19:40:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/elasticsearch-as-primary-database/</guid>
-      <description>Two years ago I used Elasticsearch as a read model: MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt it. On the platform I work on now, Elasticsearch is the truth. Users, content, results: the primary store for a lot of the data is an Elasticsearch cluster.
-It wasn&amp;rsquo;t my decision, and I&amp;rsquo;m not going to argue it was right or wrong.</description>
+      <description>At HolaLuz I used Elasticsearch as a read model: MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt it. At Videotel, Elasticsearch was the truth. Users, content, results: the primary store for a lot of the data was an Elasticsearch cluster.
+It wasn&amp;rsquo;t my decision, and I&amp;rsquo;m not going to argue it was right or wrong. It worked. But it&amp;rsquo;s a very different database from the ones most of us learned on, and the problems come exactly from treating it like one of those.</description>
     </item>
     
   </channel>

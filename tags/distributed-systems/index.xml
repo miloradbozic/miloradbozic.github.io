@@ -44,8 +44,8 @@ Unit tests with mocks test your service against your idea of the other service. 
       <pubDate>Sun, 20 Oct 2019 18:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/spring-boot-on-kubernetes/</guid>
-      <description>Our Spring Boot services run on Kubernetes now. Getting a jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
-1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB.</description>
+      <description>Getting a Spring Boot jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
+1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB. If the process goes over it, the kernel kills it (OOMKilled), no exception, no stack trace, just a restart.</description>
     </item>
     
     <item>
@@ -54,8 +54,8 @@ Unit tests with mocks test your service against your idea of the other service. 
       <pubDate>Sun, 14 Jul 2019 19:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/rabbitmq-retries-dead-letters/</guid>
-      <description>When a seafarer finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
-So &amp;ldquo;attempt finished&amp;rdquo; is an event on RabbitMQ, and each of those things is a consumer.</description>
+      <description>Take an assessment platform as an example. When someone finishes an assessment, several things have to happen: the result is scored and stored, reports are updated, the LMS that launched the test gets the outcome, maybe a certificate is generated. None of that should make the person wait, and none of it should fail because one of those systems is having a bad day.
+A natural design is to make &amp;ldquo;attempt finished&amp;rdquo; an event on RabbitMQ, with each of those things as a consumer.</description>
     </item>
     
     <item>
@@ -74,8 +74,8 @@ So all clients go through one entry point: an API gateway that acts as a facade 
       <pubDate>Sun, 17 Feb 2019 19:40:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/elasticsearch-as-primary-database/</guid>
-      <description>Two years ago I used Elasticsearch as a read model: MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt it. On the platform I work on now, Elasticsearch is the truth. Users, content, results: the primary store for a lot of the data is an Elasticsearch cluster.
-It wasn&amp;rsquo;t my decision, and I&amp;rsquo;m not going to argue it was right or wrong.</description>
+      <description>At HolaLuz I used Elasticsearch as a read model: MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt it. At Videotel, Elasticsearch was the truth. Users, content, results: the primary store for a lot of the data was an Elasticsearch cluster.
+It wasn&amp;rsquo;t my decision, and I&amp;rsquo;m not going to argue it was right or wrong. It worked. But it&amp;rsquo;s a very different database from the ones most of us learned on, and the problems come exactly from treating it like one of those.</description>
     </item>
     
     <item>
@@ -84,8 +84,8 @@ It wasn&amp;rsquo;t my decision, and I&amp;rsquo;m not going to argue it was rig
       <pubDate>Sun, 16 Dec 2018 19:00:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/offline-first-answer-saving/</guid>
-      <description>Back in May I wrote about what satellite internet on a ship means for an online exam. The rule I cared about most was: never lose an answer. The connection can go away at any point, for minutes, and the person taking the test should be able to keep going.
-This is how we&amp;rsquo;re approaching it. Not finished, but the shape is clear.
+      <description>An earlier post covers what satellite internet on a ship means for an online exam. The rule I cared about most was: never lose an answer. The connection can go away at any point, for minutes, and the person taking the test should be able to keep going.
+This is how we approached it.
 Step 1: load the whole test up front When the attempt starts, the client fetches everything it needs in one go: all items, the media they use, the navigation rules.</description>
     </item>
     
@@ -95,7 +95,7 @@ Step 1: load the whole test up front When the attempt starts, the client fetches
       <pubDate>Sun, 04 Nov 2018 18:30:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/exam-state-singleton-stateless-services/</guid>
-      <description>In the last post I described a proof of concept that runs QTI tests with JQTI+ behind a Spring Boot REST API. It worked great in the demo. Then two of us opened it in two browsers at the same time, and we were both answering the same test. When I clicked &amp;ldquo;next&amp;rdquo;, my colleague&amp;rsquo;s question changed.
+      <description>The previous post describes a proof of concept that runs QTI tests with JQTI+ behind a Spring Boot REST API. It worked great in the demo. Then two of us opened it in two browsers at the same time, and we were both answering the same test. When I clicked &amp;ldquo;next&amp;rdquo;, my colleague&amp;rsquo;s question changed.
 The bug The controller looked roughly like this:
 @RestController @RequestMapping(&amp;#34;/api/runner&amp;#34;) public class RunnerController { private AssessmentTestWrapper test; // &amp;lt;- here private int currentQuestion = 1; // &amp;lt;- and here @GetMapping(&amp;#34;/start&amp;#34;) public ChoiceResponse start() { test = new AssessmentTestWrapper(&amp;#34;assessment.</description>
     </item>
@@ -106,8 +106,8 @@ The bug The controller looked roughly like this:
       <pubDate>Sun, 20 May 2018 20:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/exams-over-satellite-internet/</guid>
-      <description>New year, new job. I&amp;rsquo;m now at Videotel, working on the platform that the maritime industry uses for training and assessment of seafarers. Crew members take tests when they apply for a job, and they take training and assessments on board, while the ship is at sea.
-The second part is what makes this interesting. Most of what I knew about web apps assumes the network is fast and basically always there.</description>
+      <description>In 2018 I joined Videotel to work on the platform that the maritime industry uses for training and assessment of seafarers. Crew members take tests when they apply for a job, and they take training and assessments on board, while the ship is at sea.
+The second part is what makes this interesting. Most of what I knew about web apps assumes the network is fast and basically always there. On a ship it&amp;rsquo;s neither.</description>
     </item>
     
     <item>
@@ -116,8 +116,8 @@ The second part is what makes this interesting. Most of what I knew about web ap
       <pubDate>Sun, 17 Dec 2017 17:00:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/lessons-first-in-house-engineer/</guid>
-      <description>At the end of this month I&amp;rsquo;m leaving HolaLuz. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I leave, there&amp;rsquo;s a team of developers, a CI pipeline, infrastructure as code, and a system that fails in smaller and more boring ways than it used to.
-This is not a goodbye post, it&amp;rsquo;s notes for myself on what I would tell someone starting in the same position.</description>
+      <description>I left HolaLuz at the end of 2017. I joined when the company was small and its software was built by an external agency. I was the first engineer hired to own it in-house. When I left, there was a team of developers, a CI pipeline, infrastructure as code, and a system that failed in smaller and more boring ways than it used to.
+These are notes on what I would tell someone starting in the same position.</description>
     </item>
     
     <item>

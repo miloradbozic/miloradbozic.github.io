@@ -23,8 +23,8 @@ Somebody had to log in to the CRM in a browser and authorize our app again.</des
       <pubDate>Sun, 26 Feb 2017 21:05:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/laravel-53-upgrade-lists-pluck/</guid>
-      <description>As promised in the last post, here are some notes from the Laravel 5.3 upgrade we did on the customer portal at work. The codebase is almost two years old, has grown three separate &amp;ldquo;apps&amp;rdquo; (customer area, back-office, partner tools) on subdomains, and was started on Laravel 5.0. So not a huge app, but big enough that &amp;ldquo;just run the tests&amp;rdquo; is not the whole story.
-Most of the upgrade guide went smoothly.</description>
+      <description>These are notes from the Laravel 5.3 upgrade we did on the customer portal at HolaLuz in early 2017. The codebase was almost two years old, had grown three separate &amp;ldquo;apps&amp;rdquo; (customer area, back-office, partner tools) on subdomains, and was started on Laravel 5.0. So not a huge app, but big enough that &amp;ldquo;just run the tests&amp;rdquo; is not the whole story.
+Most of the upgrade guide went smoothly. One thing did not.</description>
     </item>
     
     <item>
@@ -33,8 +33,9 @@ Most of the upgrade guide went smoothly.</description>
       <pubDate>Sun, 15 Jan 2017 19:20:00 +0100</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/redsys-card-payments-lessons/</guid>
-      <description>Over the last couple of months at HolaLuz I worked on letting customers pay overdue electricity invoices by card, directly from the customer area and from our internal back-office tool. In Spain this almost always means Redsys, the payment gateway behind most bank &amp;ldquo;TPV virtual&amp;rdquo; contracts.
-The integration itself is not complicated, and there are decent PHP libraries for it. But a few things only became clear once real money started moving, so I&amp;rsquo;m writing them down while I still remember.</description>
+      <description>In late 2016 at HolaLuz I worked on letting customers pay overdue electricity invoices by card, directly from the customer area and from our internal back-office tool. In Spain this almost always means Redsys, the payment gateway behind most bank &amp;ldquo;TPV virtual&amp;rdquo; contracts.
+The integration itself is not complicated, and there are decent PHP libraries for it. But a few things only became clear once real money started moving.
+How the flow works Very short version:</description>
     </item>
     
   </channel>

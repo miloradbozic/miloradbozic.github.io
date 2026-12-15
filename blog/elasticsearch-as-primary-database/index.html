@@ -72,15 +72,18 @@
           <span class="badge bg-success">consistency</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about work I did in 2019.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
         <div class="blogpost">
-          <p>Two years ago I <a href="/blog/elasticsearch-read-model-from-replica/">used Elasticsearch as a read model</a>:
+          <p>At HolaLuz I <a href="/blog/elasticsearch-read-model-from-replica/">used Elasticsearch as a read model</a>:
 MySQL was the truth, Elasticsearch was a copy built for searching, and if the copy broke you rebuilt
-it. On the platform I work on now, Elasticsearch <strong>is</strong> the truth. Users, content, results: the
-primary store for a lot of the data is an Elasticsearch cluster.</p>
-<p>It wasn&rsquo;t my decision, and I&rsquo;m not going to argue it was right or wrong. It works. But it&rsquo;s a very
+it. At Videotel, Elasticsearch <strong>was</strong> the truth. Users, content, results: the
+primary store for a lot of the data was an Elasticsearch cluster.</p>
+<p>It wasn&rsquo;t my decision, and I&rsquo;m not going to argue it was right or wrong. It worked. But it&rsquo;s a very
 different database from the ones most of us learned on, and the problems come exactly from treating
 it like one of those. Here&rsquo;s my list.</p>
 <h2 id="1-saved-doesnt-mean-visible">1. &ldquo;Saved&rdquo; doesn&rsquo;t mean &ldquo;visible&rdquo;</h2>
@@ -104,8 +107,7 @@ and that&rsquo;s all you get.</p>
 <li>Put things that must change together <strong>in the same document</strong>. Denormalize more than you&rsquo;re
 comfortable with.</li>
 <li>When you can&rsquo;t, make the multi-step operation <strong>safe to re-run</strong> from any point, and write the steps
-in an order where a half-finished state is harmless. (Same idea as the <a href="/blog/invoice-fan-out-sqs/">queue jobs at my last
-job</a>: the unit of failure has to be something you can retry.)</li>
+in an order where a half-finished state is harmless. (Same idea as the <a href="/blog/invoice-fan-out-sqs/">queue jobs at HolaLuz</a>: the unit of failure has to be something you can retry.)</li>
 </ul>
 <h2 id="3-versions-instead-of-locks">3. Versions instead of locks</h2>
 <p>Two requests read the same document, both change it, both write it back. The second one silently
@@ -118,7 +120,7 @@ PUT /attempts/_doc/42?version=7
 { ...changed document... }
 </code></pre><p>If someone else wrote in between, you get a <code>409 Conflict</code>. Then you read again, apply your change
 again, and retry. We wrapped this in a small helper so nobody does a blind read-modify-write by
-accident. (Elasticsearch is moving this to sequence numbers, <code>if_seq_no</code> and <code>if_primary_term</code>, same
+accident. (Later Elasticsearch versions moved this to sequence numbers, <code>if_seq_no</code> and <code>if_primary_term</code>, same
 idea.)</p>
 <h2 id="4-the-mapping-is-almost-forever">4. The mapping is (almost) forever</h2>
 <p>You can add fields to a mapping. You can&rsquo;t change the type of an existing field. If <code>score</code> was

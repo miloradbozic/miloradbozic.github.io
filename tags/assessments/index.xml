@@ -14,7 +14,7 @@
       
       <guid>https://miloradbozic.github.io/blog/qti-21-java-jqtiplus/</guid>
       <description>For the new assessment platform we decided not to invent our own format for questions and tests. There is a standard for this, IMS QTI (Question and Test Interoperability), and version 2.1 is what most tools speak. Using it means authors can bring content from other tools, and our tests are not locked into our own database schema.
-The last few weeks I built a proof of concept: load a QTI test, step through it, submit answers, get a score.</description>
+In autumn 2018 I built a proof of concept: load a QTI test, step through it, submit answers, get a score.</description>
     </item>
     
   </channel>

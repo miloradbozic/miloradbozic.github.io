@@ -13,7 +13,7 @@
       <pubDate>Sun, 15 Oct 2017 18:45:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/immutable-servers-packer-ansible-terraform/</guid>
-      <description>Over the past months I spent a lot of my time on the operations side at work. The main change was going from servers that we configure in place to servers that we never change after they start. If something needs to change, we build a new image and replace the server.
+      <description>In 2017 I spent a lot of my time on the operations side at HolaLuz. The main change was going from servers that we configure in place to servers that we never change after they start. If something needs to change, we build a new image and replace the server.
 Here&amp;rsquo;s how the pieces fit, because the hardest part for me was not learning each tool but understanding where one stops and the next one starts.</description>
     </item>
     

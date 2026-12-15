@@ -7,7 +7,7 @@
     <meta name="author" content="Milorad Bozic">
     <link rel="shortcut icon" type="image/x-icon" href="https://miloradbozic.github.io/img/favicon.ico">
     <title>Exams over satellite internet: designing for the worst network you can imagine | Milorad Bozic</title>
-    <meta name="description" content="First notes from a new job: online assessments for seafarers, taken on board ships with slow, expensive and unreliable connections">
+    <meta name="description" content="Online assessments for seafarers, taken on board ships with slow, expensive and unreliable connections">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
     
     <link rel="preload stylesheet" href="/css/main.min.css" as="style">
@@ -72,11 +72,14 @@
           <span class="badge bg-success">networking</span>
         
       </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about work I did in 2018.</em></p>
+      
     </div>
     <div class="panel">
       <div class="panel-body">
         <div class="blogpost">
-          <p>New year, new job. I&rsquo;m now at <a href="https://www.videotel.com">Videotel</a>, working on the platform that
+          <p>In 2018 I joined <a href="https://www.videotel.com">Videotel</a> to work on the platform that
 the maritime industry uses for training and assessment of seafarers. Crew members take tests when
 they apply for a job, and they take training and assessments <strong>on board</strong>, while the ship is at sea.</p>
 <p>The second part is what makes this interesting. Most of what I knew about web apps assumes the
@@ -98,8 +101,7 @@ connection that is gone for minutes is normal, not an incident.</li>
 <p>And in the middle of that, someone is taking a 40-minute assessment that matters for their
 certification.</p>
 <h2 id="what-this-means-for-the-design">What this means for the design</h2>
-<p>We are starting to plan a new version of the assessment platform, and the network shapes almost
-every decision. My working list so far:</p>
+<p>In 2018 we were starting to plan a new version of the assessment platform, and the network shaped almost every decision. My working list at the time:</p>
 <p><strong>1. Load once, then work locally.</strong> When the assessment starts, the client should get everything
 it needs for the whole test in as few requests as possible: questions, media, the rules. After that,
 moving to the next question must not need the network at all.</p>
@@ -112,19 +114,18 @@ need to notice.</p>
 <p><strong>4. Every write must be safe to repeat.</strong> If the client sends an answer and the connection drops
 before the response arrives, it doesn&rsquo;t know if the server got it. It will send it again. The
 server must accept the same answer twice without counting it twice. (I <a href="/blog/invoice-fan-out-sqs/">learned this one on
-queues</a> last year, and it turns out a flaky network is just another
+queues</a> the year before, and it turns out a flaky network is just another
 way to get at-least-once delivery.)</p>
 <p><strong>5. The server decides what counts.</strong> Offline-friendly doesn&rsquo;t mean the client is trusted. Scoring,
 time limits and &ldquo;is this attempt still open&rdquo; stay on the server. The client collects answers; the
 server judges them when they arrive.</p>
 <p><strong>6. Measure on a bad network, not in the office.</strong> Chrome&rsquo;s network throttling with high latency
-and packet loss is now part of how we test. It&rsquo;s humbling.</p>
+and packet loss became part of how we tested. It&rsquo;s humbling.</p>
 <h2 id="why-i-like-this-problem">Why I like this problem</h2>
 <p>On a normal web app you can ignore most of this and get away with it. Here you can&rsquo;t. Every
 distributed systems problem you can read about, partial failure, retries, duplicates, &ldquo;did my
 request arrive?&rdquo;, shows up between one browser and one server, just because there&rsquo;s a satellite
 in the middle.</p>
-<p>I&rsquo;ll write more as we build it.</p>
 
           
           

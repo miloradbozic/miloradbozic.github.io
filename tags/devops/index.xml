@@ -13,8 +13,8 @@
       <pubDate>Sun, 20 Oct 2019 18:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/spring-boot-on-kubernetes/</guid>
-      <description>Our Spring Boot services run on Kubernetes now. Getting a jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
-1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB.</description>
+      <description>Getting a Spring Boot jar into a container and a container into a cluster is the easy part, and there are a hundred tutorials for it. These are the things that are easy to get wrong after that, and that every Java service on Kubernetes needs to get right.
+1. The JVM and the container memory limit You give the pod a memory limit, say 1 GiB. If the process goes over it, the kernel kills it (OOMKilled), no exception, no stack trace, just a restart.</description>
     </item>
     
     <item>
@@ -23,7 +23,7 @@
       <pubDate>Sun, 15 Oct 2017 18:45:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/blog/immutable-servers-packer-ansible-terraform/</guid>
-      <description>Over the past months I spent a lot of my time on the operations side at work. The main change was going from servers that we configure in place to servers that we never change after they start. If something needs to change, we build a new image and replace the server.
+      <description>In 2017 I spent a lot of my time on the operations side at HolaLuz. The main change was going from servers that we configure in place to servers that we never change after they start. If something needs to change, we build a new image and replace the server.
 Here&amp;rsquo;s how the pieces fit, because the hardest part for me was not learning each tool but understanding where one stops and the next one starts.</description>
     </item>
     
