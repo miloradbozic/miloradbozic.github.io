@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Milorad Bozic">
+    <link rel="shortcut icon" type="image/x-icon" href="https://miloradbozic.github.io/img/favicon.ico">
+    <title>Zero-knowledge proofs in five puzzles: how would you convince me? | Milorad Bozic</title>
+    <meta name="description" content="Prove you know a secret without telling it. Five small puzzles, from two coloured balls to a Sudoku, each with a pause to think before the answer">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    
+    <link rel="preload stylesheet" href="/css/main.min.css" as="style">
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:200,400,200bold,400old">
+    
+      <link rel="stylesheet" href="https://miloradbozic.github.io/css/tables.css">
+    
+    <!--[if lt IE 9]>
+			<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+			<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+		<![endif]-->
+  </head>
+  <body>
+    <div id="content">
+  
+  <div class="container mb-3">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="https://miloradbozic.github.io/">
+        <i class="fa fa-home"></i>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar">
+        <i class="fa fa-bars"></i>
+      </button>
+
+      <div id="navbar" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          
+            
+              <li class="nav-item">
+                <li><a class="nav-link" href="/blog/">BLOG</a></li>
+              </li>
+            
+              <li class="nav-item">
+                <li><a class="nav-link" href="/projects/">PROJECTS</a></li>
+              </li>
+            
+              <li class="nav-item">
+                <li><a class="nav-link" href="/resume/">RESUME</a></li>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+  <div class="container">
+    <h3 class="mt-3"><b><a href="https://miloradbozic.github.io/blog/zero-knowledge-proofs-five-puzzles/">Zero-knowledge proofs in five puzzles: how would you convince me?</a></b></h3>
+    <div class="blog-title my-4">
+      <h6>
+        November 14, 2021
+        &nbsp;&nbsp;
+        
+          <span class="badge bg-success">zero-knowledge</span>
+        
+          <span class="badge bg-success">cryptography</span>
+        
+          <span class="badge bg-success">puzzles</span>
+        
+          <span class="badge bg-success">explainer</span>
+        
+      </h6>
+      
+        <p class="text-muted mt-3"><em>Retrospective: written in 2026 about a meetup talk I heard around 2021. The year is from memory.</em></p>
+      
+    </div>
+    <div class="panel">
+      <div class="panel-body">
+        <div class="blogpost">
+          <p>Around 2021 I went to a meetup where a mathematician gave a talk on zero-knowledge proofs. I do not remember her
+name or the exact example she used. Two things stuck with me. First, the idea is not new: it comes from a 1985
+paper by Goldwasser, Micali and Rackoff. Second, it had sat mostly in papers for decades, and blockchains were
+the first place where people actually needed it.</p>
+<p>The question a zero-knowledge proof answers sounds impossible at first. Can I convince you that I know something,
+without telling you anything about it?</p>
+<p>Below are five puzzles that I use when I explain it now. Each one ends with a question. Stop there and think
+about how you would do it before you read the answer.</p>
+<h2 id="puzzle-1-two-balls-and-a-colour-blind-friend">Puzzle 1: two balls and a colour-blind friend</h2>
+<p>I have two balls. One is red, one is green, and otherwise they are identical. My friend is colour-blind, so to
+him they look the same. I want to convince him that they really are different colours. I do not want to tell
+him which one is red.</p>
+<p><strong>How would you convince him?</strong></p>
+<p><em>Stop and think before reading on.</em></p>
+<h3 id="answer">Answer</h3>
+<p>He takes both balls and holds one in each hand behind his back. In secret he flips a coin. Heads, he swaps the
+balls between his hands. Tails, he leaves them. Then he shows them to me and asks: did I swap them?</p>
+<p>I can see the colours, so I always answer correctly. If the balls were the same colour, I could not know, and
+I would have to guess. A guess is right half the time.</p>
+<p>One round proves little. Twenty rounds in a row, all correct, would happen by luck about once in a million tries.
+After twenty rounds he is convinced.</p>
+<p>And he still does not know which ball is red. He learned exactly one thing: they differ.</p>
+<p>This puzzle already has the three parts every zero-knowledge proof has:</p>
+<ul>
+<li><strong>The verifier asks random questions</strong> that the prover cannot predict (the coin).</li>
+<li><strong>An honest prover always passes</strong>, and a cheater passes only by luck, which halves every round.</li>
+<li><strong>The answers reveal nothing</strong> beyond the claim itself.</li>
+</ul>
+<h2 id="puzzle-2-the-cave-with-a-magic-door">Puzzle 2: the cave with a magic door</h2>
+<p>This one is from a 1989 paper with a lovely title, &ldquo;How to Explain Zero-Knowledge Protocols to Your Children&rdquo;
+(Quisquater and others).</p>
+<p>A cave is shaped like a ring. The entrance splits into two paths, left and right, and they meet at the back,
+where a door blocks the way. The door opens only for someone who says a secret word. Peggy says she knows the
+word. Victor wants proof, but Peggy will not say the word, and Victor must not hear it.</p>
+<p><strong>How can Peggy prove she knows the word?</strong></p>
+<p><em>Stop and think before reading on.</em></p>
+<h3 id="answer-1">Answer</h3>
+<p>Victor waits outside. Peggy walks in and takes one of the two paths, left or right. Victor cannot see which.
+Then Victor walks to the fork and shouts which side she should come out from.</p>
+<p>If Peggy knows the word, she can always come out of the side he asks for. If she went in on the wrong side, she
+opens the door and crosses over. If she does not know the word, she can only come out of the side she went in.
+She gets away with it only when Victor happens to call her side, so half the time.</p>
+<p>Twenty rounds, twenty correct exits, and Victor is convinced. He never heard the word.</p>
+<h2 id="puzzle-3-where-is-waldo">Puzzle 3: where is Waldo?</h2>
+<p>You know the &ldquo;Where&rsquo;s Waldo&rdquo; books: a huge crowded picture and one small man in a striped shirt somewhere in it.
+I say I found Waldo on a page. You do not believe me. If I point at him, I spoil the page for you.</p>
+<p><strong>How do I prove that I found him, without showing you where he is?</strong></p>
+<p><em>Stop and think before reading on.</em></p>
+<h3 id="answer-2">Answer</h3>
+<p>Take a sheet of cardboard much bigger than the book, and cut a small hole in it, just the size of Waldo.
+Behind your back, I put the book under the cardboard so that Waldo shows through the hole. You see Waldo,
+and nothing else of the page. Because the cardboard is much bigger than the page, you cannot tell where the
+page is under it, so you learn nothing about where Waldo is.</p>
+<p>This one is from &ldquo;Applied Kid Cryptography&rdquo; (Naor, Naor and Reingold, 1999). It shows the zero-knowledge part
+in its purest form: you see that the thing exists, and the hole hides everything around it.</p>
+<h2 id="puzzle-4-i-solved-the-sudoku">Puzzle 4: I solved the Sudoku</h2>
+<p>I say I solved a hard Sudoku. You are still working on it and do not want to see my solution.</p>
+<p><strong>How can I prove I have a valid solution without showing you a single number?</strong></p>
+<p>This one is harder. Think for a minute about what &ldquo;valid&rdquo; means here, and how you could check it in pieces.</p>
+<p><em>Stop and think before reading on.</em></p>
+<h3 id="answer-3">Answer</h3>
+<p>A valid solution means every row, every column and every 3x3 box contains the numbers 1 to 9 exactly once.
+So I need to show you 27 groups of nine numbers, each group complete, without telling you which number sits in
+which cell.</p>
+<p>Using a deck of cards:</p>
+<ol>
+<li>For every empty cell, I place three cards face down, all three with the number from my solution. For the
+cells the puzzle gave us, I place three cards face up with the given number, so you can see I used them.</li>
+<li>You walk over the grid. For each cell, you decide at random which of its three cards goes to the cell&rsquo;s row,
+which to its column and which to its box. You collect them into 27 packets, one per row, column and box.</li>
+<li>I shuffle each packet, so you cannot tell which card came from which cell. Then we turn them over.</li>
+<li>You check that every packet contains exactly 1 to 9.</li>
+</ol>
+<p>If my grid is wrong somewhere, some row, column or box has a repeated number, and that packet will show it.
+If I tried to cheat by putting different numbers on the three cards of one cell, your random choice of which
+card goes where gives you a good chance to catch it. And because each packet was shuffled, all you learn is
+that every group is complete. That is exactly the statement &ldquo;the solution is valid&rdquo;, and nothing more.</p>
+<p>This protocol is from Gradwohl, Naor, Pinkas and Rothblum, 2007. I like it because it shows a pattern that real
+systems use: split a big claim into many small checks, and hide how they connect.</p>
+<h2 id="puzzle-5-the-video-of-the-cave">Puzzle 5: the video of the cave</h2>
+<p>Back to the cave. Victor was so impressed that he filmed all twenty rounds. On the video, Victor calls a side,
+and Peggy comes out of that side, twenty times in a row. He shows the video to a friend.</p>
+<p><strong>Should the friend be convinced that Peggy knows the word?</strong></p>
+<p><em>Stop and think before reading on.</em></p>
+<h3 id="answer-4">Answer</h3>
+<p>No. Peggy and Victor could have agreed in advance which side he would call each time, and Peggy would simply
+go in on that side. Or they could film a hundred rounds and cut out the ones where she failed. The video looks
+exactly the same whether Peggy knows the word or not.</p>
+<p>That sounds like a weakness, and it is the most interesting part. The video can be faked by someone who does not
+know the word. So the video cannot contain the word. That is the precise meaning of &ldquo;zero knowledge&rdquo;: everything
+the verifier sees could have been produced without the secret. Victor himself is convinced only because he
+picked the sides at random, live, and Peggy could not know them in advance.</p>
+<p>So how do real systems give one proof that anyone can check later, without a live Victor? The answer is a trick
+from 1986 by Fiat and Shamir. The prover commits to everything first, and the &ldquo;coin flips&rdquo; are computed from a
+hash of that commitment. Change anything, and the hash, and so every question, changes. The prover cannot arrange
+the questions in advance, because they depend on what was committed. That turns the conversation into a single
+file that a stranger can verify on their own.</p>
+<h2 id="what-this-has-to-do-with-computers">What this has to do with computers</h2>
+<p>The puzzles are physical, but the structure carries over directly. Replace &ldquo;I know the word&rdquo; with &ldquo;I know an
+input that makes this program output X&rdquo;, or &ldquo;this transaction is valid, but I will not show you the amounts&rdquo;.
+The prover writes down the computation, commits to it, and answers random spot checks, arranged so that a single
+wrong step shows up in almost every check.</p>
+<p>The math to make that work for arbitrary programs is heavy, and making it fast enough took decades. That is why
+the talk I heard said the idea had waited so long for real use. The first big production systems, like Zcash
+launched in 2016, used it to keep transaction details private while still letting everyone verify them.</p>
+<p>Years later I tried this on my own audio, with a zero-knowledge virtual machine on a laptop, and wrote about how
+that went in <a href="/blog/zk-proofs-deepfake-provenance/">Can a zero-knowledge proof show a recording is not a deepfake?</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Goldwasser, Micali, Rackoff, &ldquo;The Knowledge Complexity of Interactive Proof Systems&rdquo;, STOC 1985.</li>
+<li>Quisquater, Guillou and others, &ldquo;How to Explain Zero-Knowledge Protocols to Your Children&rdquo;, CRYPTO 1989.</li>
+<li>Fiat, Shamir, &ldquo;How to Prove Yourself: Practical Solutions to Identification and Signature Problems&rdquo;, CRYPTO 1986.</li>
+<li>Naor, Naor, Reingold, &ldquo;Applied Kid Cryptography or How to Convince Your Children You Are Not Cheating&rdquo;, 1999.</li>
+<li>Gradwohl, Naor, Pinkas, Rothblum, &ldquo;Cryptographic and Physical Zero-Knowledge Proof Systems for Solutions of
+Sudoku Puzzles&rdquo;, FUN 2007.</li>
+<li>The two-balls puzzle is a common teaching example; I do not know who used it first.</li>
+</ul>
+
+          
+          
+        </div>
+      </div>
+      <div class="disqus">
+        
+      </div>
+    </div>
+  </div>
+
+    </div>
+    
+    <footer class="footer">
+  <div class="container">
+    <div class="text-muted">&copy; All rights reserved. Powered by <a href="https://gohugo.io/">Hugo</a> and
+    <a href="http://www.github.com/nurlansu/hugo-sustain/">sustain</a> with ♥</div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js" integrity="sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG" crossorigin="anonymous"></script>
+
+  </body>
+</html>

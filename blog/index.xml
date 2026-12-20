@@ -47,6 +47,15 @@ I wanted a number for that, so I measured it. Everything below runs locally agai
     </item>
     
     <item>
+      <title>Zero-knowledge proofs in five puzzles: how would you convince me?</title>
+      <link>https://miloradbozic.github.io/blog/zero-knowledge-proofs-five-puzzles/</link>
+      <pubDate>Sun, 14 Nov 2021 18:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/blog/zero-knowledge-proofs-five-puzzles/</guid>
+      <description>Around 2021 I went to a meetup where a mathematician gave a talk on zero-knowledge proofs. I do not remember her name or the exact example she used. Two things stuck with me. First, the idea is not new: it comes from a 1985 paper by Goldwasser, Micali and Rackoff. Second, it had sat mostly in papers for decades, and blockchains were the first place where people actually needed it.</description>
+    </item>
+    
+    <item>
       <title>Mentoring two junior developers: what actually helped</title>
       <link>https://miloradbozic.github.io/blog/mentoring-junior-developers/</link>
       <pubDate>Sun, 19 Sep 2021 18:00:00 +0200</pubDate>

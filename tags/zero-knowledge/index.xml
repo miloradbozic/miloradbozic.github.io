@@ -16,5 +16,14 @@
       <description>Can a zero-knowledge proof show that a video or an audio recording is not a deepfake? Not by looking at it. A proof cannot tell a real face from a generated one. What it can do is narrower. If a camera or a recorder signed the file when it was captured, a ZK proof can show that the published version came from that signed original through allowed edits only. It can do that without showing anyone the original.</description>
     </item>
     
+    <item>
+      <title>Zero-knowledge proofs in five puzzles: how would you convince me?</title>
+      <link>https://miloradbozic.github.io/blog/zero-knowledge-proofs-five-puzzles/</link>
+      <pubDate>Sun, 14 Nov 2021 18:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/blog/zero-knowledge-proofs-five-puzzles/</guid>
+      <description>Around 2021 I went to a meetup where a mathematician gave a talk on zero-knowledge proofs. I do not remember her name or the exact example she used. Two things stuck with me. First, the idea is not new: it comes from a 1985 paper by Goldwasser, Micali and Rackoff. Second, it had sat mostly in papers for decades, and blockchains were the first place where people actually needed it.</description>
+    </item>
+    
   </channel>
 </rss>
