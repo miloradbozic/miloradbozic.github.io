@@ -29,6 +29,15 @@ I wanted a number for that, so I measured it. Everything below runs locally agai
     </item>
     
     <item>
+      <title>Can a zero-knowledge proof show a recording is not a deepfake? Only if the camera signed it first</title>
+      <link>https://miloradbozic.github.io/blog/zk-proofs-deepfake-provenance/</link>
+      <pubDate>Fri, 18 Dec 2026 18:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/blog/zk-proofs-deepfake-provenance/</guid>
+      <description>Can a zero-knowledge proof show that a video or an audio recording is not a deepfake? Not by looking at it. A proof cannot tell a real face from a generated one. What it can do is narrower. If a camera or a recorder signed the file when it was captured, a ZK proof can show that the published version came from that signed original through allowed edits only. It can do that without showing anyone the original.</description>
+    </item>
+    
+    <item>
       <title>One big JSON.parse and every request waits: the Node.js event loop in practice</title>
       <link>https://miloradbozic.github.io/blog/nodejs-event-loop-blocking/</link>
       <pubDate>Sun, 12 Dec 2021 17:30:00 +0100</pubDate>

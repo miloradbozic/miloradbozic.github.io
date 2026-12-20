@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>provenance on Milorad Bozic</title>
+    <link>https://miloradbozic.github.io/tags/provenance/</link>
+    <description>Recent content in provenance on Milorad Bozic</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-US</language>
+    <lastBuildDate>Fri, 18 Dec 2026 18:00:00 +0100</lastBuildDate><atom:link href="https://miloradbozic.github.io/tags/provenance/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Can a zero-knowledge proof show a recording is not a deepfake? Only if the camera signed it first</title>
+      <link>https://miloradbozic.github.io/blog/zk-proofs-deepfake-provenance/</link>
+      <pubDate>Fri, 18 Dec 2026 18:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/blog/zk-proofs-deepfake-provenance/</guid>
+      <description>Can a zero-knowledge proof show that a video or an audio recording is not a deepfake? Not by looking at it. A proof cannot tell a real face from a generated one. What it can do is narrower. If a camera or a recorder signed the file when it was captured, a ZK proof can show that the published version came from that signed original through allowed edits only. It can do that without showing anyone the original.</description>
+    </item>
+    
+  </channel>
+</rss>
