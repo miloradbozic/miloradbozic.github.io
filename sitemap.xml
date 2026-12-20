@@ -2,14 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://miloradbozic.github.io/resume/</loc>
-    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://miloradbozic.github.io/</loc>
-    <lastmod>2021-12-12T17:30:00+01:00</lastmod>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/ai-agents/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/blog/</loc>
-    <lastmod>2021-12-12T17:30:00+01:00</lastmod>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/n8n/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/blog/planted-instructions-n8n-agents/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/prompt-injection/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/security/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/tags/testing/</loc>
+    <lastmod>2026-12-20T12:00:00+01:00</lastmod>
+  </url><url>
+    <loc>https://miloradbozic.github.io/resume/</loc>
+    <lastmod>2026-12-15T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/tags/concurrency/</loc>
     <lastmod>2021-12-12T17:30:00+01:00</lastmod>
@@ -21,9 +42,6 @@
     <lastmod>2021-12-12T17:30:00+01:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/tags/performance/</loc>
-    <lastmod>2021-12-12T17:30:00+01:00</lastmod>
-  </url><url>
-    <loc>https://miloradbozic.github.io/tags/</loc>
     <lastmod>2021-12-12T17:30:00+01:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/tags/typescript/</loc>
@@ -90,9 +108,6 @@
     <lastmod>2020-06-14T19:00:00+02:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/blog/consumer-driven-contract-tests/</loc>
-    <lastmod>2020-02-09T18:30:00+01:00</lastmod>
-  </url><url>
-    <loc>https://miloradbozic.github.io/tags/testing/</loc>
     <lastmod>2020-02-09T18:30:00+01:00</lastmod>
   </url><url>
     <loc>https://miloradbozic.github.io/tags/devops/</loc>

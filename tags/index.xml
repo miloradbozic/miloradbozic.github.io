@@ -6,7 +6,52 @@
     <description>Recent content in Tags on Milorad Bozic</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
-    <lastBuildDate>Sun, 12 Dec 2021 17:30:00 +0100</lastBuildDate><atom:link href="https://miloradbozic.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0100</lastBuildDate><atom:link href="https://miloradbozic.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ai-agents</title>
+      <link>https://miloradbozic.github.io/tags/ai-agents/</link>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/tags/ai-agents/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>n8n</title>
+      <link>https://miloradbozic.github.io/tags/n8n/</link>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/tags/n8n/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>prompt-injection</title>
+      <link>https://miloradbozic.github.io/tags/prompt-injection/</link>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/tags/prompt-injection/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>security</title>
+      <link>https://miloradbozic.github.io/tags/security/</link>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/tags/security/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>testing</title>
+      <link>https://miloradbozic.github.io/tags/testing/</link>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0100</pubDate>
+      
+      <guid>https://miloradbozic.github.io/tags/testing/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>concurrency</title>
       <link>https://miloradbozic.github.io/tags/concurrency/</link>
@@ -175,15 +220,6 @@
       <pubDate>Sun, 14 Jun 2020 19:00:00 +0200</pubDate>
       
       <guid>https://miloradbozic.github.io/tags/migrations/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>testing</title>
-      <link>https://miloradbozic.github.io/tags/testing/</link>
-      <pubDate>Sun, 09 Feb 2020 18:30:00 +0100</pubDate>
-      
-      <guid>https://miloradbozic.github.io/tags/testing/</guid>
       <description></description>
     </item>
     
